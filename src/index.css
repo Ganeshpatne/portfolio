@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+
+/*
+  Site colours. Components use them as Tailwind classes:
+  bg-page, text-ink, text-accent, border-line/10 and so on.
+  Dark is the default; the .light class on <html> switches every colour at once.
+*/
+@theme {
+  --color-page: #0c0c0c;
+  --color-ink: #d7e2ea;
+  --color-accent: #bbccd7;
+  --color-line: #ffffff;
+}
+
+:root {
+  --heading-from: #646973;
+  --heading-to: #bbccd7;
+}
+
+.light {
+  --color-page: #f2f4f6;
+  --color-ink: #14181c;
+  --color-accent: #4f5f6c;
+  --color-line: #0c0c0c;
+  --heading-from: #8d98a3;
+  --heading-to: #1d2228;
+}
+
+/* Kept inside the base layer so Tailwind's spacing utilities can still override it */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body,
+  #root {
+    background: var(--color-page);
+    font-family: 'Kanit', sans-serif;
+    color: var(--color-ink);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  html.light {
+    color-scheme: light;
+  }
+
+  body {
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    body {
+      transition: none;
+    }
+  }
+}
+
+.hero-heading {
+  background: linear-gradient(180deg, var(--heading-from) 0%, var(--heading-to) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* One focus style for every link and button */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* Marquee: the track holds the list twice and slides by half its width, so the loop is seamless */
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
